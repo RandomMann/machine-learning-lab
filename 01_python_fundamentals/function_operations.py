@@ -14,11 +14,8 @@ def calculate_mse(predictions, targets):
 	mse = calculate_mean(squared_errors)
 	return mse
 
-
-
 predictions = [1.2, 2.8, 4.1]
 targets = [1.0, 3.0, 4.0]
-
 
 mse_for_now = calculate_mse(predictions, targets)
 print(mse_for_now)
