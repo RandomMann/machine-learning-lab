@@ -1,4 +1,5 @@
 from analysis import calculate_generalization_gaps
+from analysis import find_best_epochs
 
 experiments = {
     "model_A": {
@@ -20,3 +21,11 @@ gaps = calculate_generalization_gaps(experiments)
 
 for name, gap in gaps.items():
     print(f"{name}: {gap:.2f}")
+
+
+    from analysis import find_best_epochs
+
+best_epochs = find_best_epochs(experiments)
+
+for name, (epoch, loss) in best_epochs.items():
+    print(f"{name}: Epoch {epoch}, Loss {loss:.2f}")

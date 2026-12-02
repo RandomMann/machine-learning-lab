@@ -27,3 +27,19 @@ def calculate_generalization_gaps(experiments):
         gaps[name] = final_val_losses[name] - final_train_loss
 
     return gaps
+
+def find_best_epochs(experiments):
+    results = {}
+
+    for name, loss in experiments.items():
+        val_losses = loss["val_loss"]
+
+        min_loss = min(val_losses)
+        best_epoch = val_losses.index(min_loss) + 1
+
+        results[name] = (best_epoch, min_loss)
+
+    return results
+
+
+
