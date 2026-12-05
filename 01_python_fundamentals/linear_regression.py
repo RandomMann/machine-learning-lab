@@ -20,16 +20,43 @@ class LinearRegression:
         self.loss_history.append(mse)
 
         return mse
-        
+
+    def calculate_gradients(self, inputs, targets):
+
+        grad_w_sum = 0
+        grad_b_sum = 0
+
+        for i in range(len(targets)):
+            grad_w_sum = grad_w_sum + (self.predict(inputs[i]) - targets[i]) * inputs[i]
+            grad_b_sum = grad_b_sum + (self.predict(inputs[i]) - targets[i])
+
+        grad_w = (2 * grad_w_sum) / len(inputs)
+        grad_b = (2 * grad_b_sum) / len(inputs)
+
+        return grad_w, grad_b
+
+    def update_parameters(self, grad_w, grad_b):
+
+        self.weight = self.weight - (self.learning_rate * grad_w)
+        self.bias = self.bias - (self.learning_rate * grad_b)
+
+    def fit(self, inputs, targets, epochs):
+        for i in range(epochs):
+            predictions = self.predict(inputs[i])
+            loss = self.calculate_loss(predictions[i], targets[i])
+            gd = self.calculate_gradients(inputs[i], targets[i])
+            parameters = self.update_parameters(gd[0], gd[1])
 
 
-model = LinearRegression(2.0, 1.0, 0.1)
-print(model.predict(3.0))
-print(model.learning_rate)
-print(model.loss_history)
+model = LinearRegression(0.0, 0.0, 0.05)
 
-predictions = [3.0, 5.0, 7.0]
-targets = [2.0, 4.0, 8.0]
+inputs = [1.0, 2.0, 3.0]
+targets = [3.0, 5.0, 7.0]
 
-print(model.calculate_loss(predictions, targets))
-print(model.loss_history)
+model.fit(inputs, targets, epochs=1000)
+
+print(model.weight)
+print(model.bias)
+print(model.loss_history[0])
+print(model.loss_history[-1])
+print(len(model.loss_history))
