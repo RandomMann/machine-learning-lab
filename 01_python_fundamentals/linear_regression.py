@@ -41,11 +41,17 @@ class LinearRegression:
         self.bias = self.bias - (self.learning_rate * grad_b)
 
     def fit(self, inputs, targets, epochs):
+        
         for i in range(epochs):
-            predictions = self.predict(inputs[i])
-            loss = self.calculate_loss(predictions[i], targets[i])
-            gd = self.calculate_gradients(inputs[i], targets[i])
-            parameters = self.update_parameters(gd[0], gd[1])
+
+            predictions = []
+
+            for value in inputs:
+                prediction = self.predict(value)
+                predictions.append(prediction)
+            loss = self.calculate_loss(predictions, targets)
+            gd = self.calculate_gradients(inputs, targets)
+            self.update_parameters(gd[0], gd[1])
 
 
 model = LinearRegression(0.0, 0.0, 0.05)
