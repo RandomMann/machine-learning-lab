@@ -23,4 +23,3 @@ feature_range = feature_max - feature_min
 
 X_centered = all_features - feature_mean_2d
 X_standardized = X_centered / feature_std_2d
-print(X_centered.shape, X_standardized.shape)
