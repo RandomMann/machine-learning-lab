@@ -7,5 +7,4 @@ parameters_y = torch.tensor(3.0, requires_grad=True)
 model = (parameters_x**2) * parameters_y + 3 * (parameters_y**2)
 model.backward()
 
-print(model)
-print(model.grad)
+print(parameters_x.grad, parameters_y.grad)
