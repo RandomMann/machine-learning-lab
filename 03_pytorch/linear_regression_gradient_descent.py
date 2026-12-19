@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import numpy as np
 import torch
 
@@ -21,20 +22,20 @@ b = torch.zeros(1, 1, requires_grad=True)
 # Set the learning rate
 lr = 0.01
 
-# Training loop
-for epoch in range(5000):
+loss_history = []
 
+# Training loop
+for epoch in range(1000):
     # 1. Forward pass
     y_pred = X_norm @ w + b
 
     # 2. Compute the mean squared error
     loss = (y - y_pred) ** 2
     loss = torch.mean(loss)
+    loss_history.append(loss.item())
 
-    # 3. Record the initial loss
-    if epoch == 0:
-        loss_value = loss.item()
-        print(loss_value)
+    if epoch % 100 == 0:
+        print(f"for {epoch} round, loss is {loss_history[epoch]}")
 
     # 4. Backward propagation
     loss.backward()
@@ -48,6 +49,7 @@ for epoch in range(5000):
     w.grad.zero_()
     b.grad.zero_()
 
+
 # Compute the final loss after the last parameter update
 with torch.no_grad():
     y_pred = X_norm @ w + b
@@ -55,4 +57,12 @@ with torch.no_grad():
     loss = torch.mean(loss)
 
 # Print the final loss
-print(loss.item())
+print(w, b)
+
+plt.plot(loss_history)
+plt.xlabel("epoch")
+plt.ylabel("loss")
+plt.title("loss_function_change")
+plt.yscale("log")
+plt.grid(True)
+plt.show()
