@@ -31,11 +31,37 @@ loss_history = []
 for epoch in range(500):
     epoch_loss = 0.0
     total_samples = 0
+    batch_samples = 0
     for X_batch, y_batch in data_load:
+        batch_samples = X_batch.shape[0]
+        total_samples += batch_samples
         y_pred = model(X_batch)
         loss = criterion(y_pred, y_batch)
+        epoch_loss += loss.item() * batch_samples
         loss.backward()
         optimizer.step()
         optimizer.zero_grad()
+    epoch_loss = epoch_loss / total_samples
+    loss_history.append(epoch_loss)
+    if epoch % 50 == 0:
+        print(epoch, epoch_loss)
 
-print(model.weight, model.bias)
+# Evaluate the final model
+with torch.no_grad():
+    y_pred = model(X_norm)
+    final_loss = criterion(y_pred, y)
+
+print("Final MSE:", final_loss.item())
+
+
+# Plot the training loss
+plt.figure(figsize=(10, 5))
+plt.plot(loss_history, label="Training Loss")
+plt.xlabel("Epoch")
+plt.ylabel("MSE Loss")
+plt.title("Mini-batch Gradient Descent")
+plt.yscale("log")
+plt.legend()
+plt.grid(True)
+plt.tight_layout()
+plt.show()
