@@ -1,4 +1,14 @@
 {
+    "editor.inlineSuggest.enabled": true,
+
+    "github.copilot.enable": {
+        "*": true
+    },
+    "github.copilot.nextEditSuggestions.enabled": false,
+
+    "ruff.enable": true,
+    "ruff.lint.enable": true,
+
     "[python]": {
         "editor.defaultFormatter": "charliermarsh.ruff",
         "editor.formatOnSave": true,
@@ -7,4 +17,3 @@
         }
     }
 }
-
