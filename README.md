@@ -4,6 +4,8 @@
 
 I built this project to bridge the gap between my mathematical background and practical programming skills, and to develop a foundation for machine learning and computational research in engineering and robotics.
 
+I disabled AI code completion during independent coding exercises to develop my own problem-solving skills. As this is a learning project, I kept code comments minimal and focused on hands-on implementation.
+
 ## Approach
 
 I progressed from implementing algorithms from scratch to using PyTorch, focusing on understanding the mathematics, data flow, and training process rather than treating models as black boxes.
